@@ -1,0 +1,139 @@
+{
+  "tagline": "Trusted Plumbing and Electrical Services in Manikata",
+  "hero_headline": "Expert Plumber and Electrician Services in Manikata, Malta",
+  "hero_subtext": "Fast response times for all residential and commercial plumbing and electrical needs across Manikata. Fully licensed professionals delivering reliable repairs, maintenance, and installations.",
+  "about_headline": "Why Manikata Clients Trust Plumber & Electrician Malta",
+  "about_text": "We have proudly served the Manikata community for over 12 years with dependable plumbing and electrical solutions. Our locally based technicians understand the unique structural requirements of Maltese properties. Count on us for prompt service, transparent pricing, and exceptional workmanship on every job.",
+  "stats": [
+    {
+      "value": "12+",
+      "label": "Years in Manikata"
+    },
+    {
+      "value": "480+",
+      "label": "Clients Served"
+    },
+    {
+      "value": "4.5\u2605",
+      "label": "Client Rating"
+    }
+  ],
+  "offerings": [
+    {
+      "title": "Emergency Pipe Leak Repair",
+      "category": "Plumbing",
+      "price": "\u20ac90",
+      "description": "Rapid response to locate and fix burst or leaking pipes in your home. We prevent water damage with durable, long-lasting replacement solutions."
+    },
+    {
+      "title": "Electrical Panel Upgrade",
+      "category": "Electrical",
+      "price": "\u20ac250",
+      "description": "Modernize your fuse box and circuit breakers to handle higher loads safely. All work complies strictly with Maltese electrical safety standards."
+    },
+    {
+      "title": "Water Heater Installation",
+      "category": "Plumbing",
+      "price": "\u20ac140",
+      "description": "Professional installation and servicing of electric and solar water heaters. Ensure an uninterrupted hot water supply for your entire household."
+    },
+    {
+      "title": "Complete Rewiring Consultation",
+      "category": "Electrical",
+      "price": "Custom / Consultation",
+      "description": "Comprehensive property inspection and full rewiring plan for older or renovated homes. We ensure optimal safety and energy efficiency throughout."
+    }
+  ],
+  "showcase": [
+    {
+      "title": "Bathroom Pipe Overhaul",
+      "tag": "Before & After",
+      "subtitle": "Complete replacement of corroded galvanized pipes with modern PPR plumbing.",
+      "image": "images/img_2.jpg"
+    },
+    {
+      "title": "Main Distribution Board Refurbishment",
+      "tag": "Before & After",
+      "subtitle": "Upgraded chaotic wiring to a clean, labeled, and safe breaker system.",
+      "image": "images/img_3.jpg"
+    },
+    {
+      "title": "Kitchen Sink Drainage Fix",
+      "tag": "Before & After",
+      "subtitle": "Resolved severe recurring blockages with a redesigned drainage layout.",
+      "image": "images/img_4.jpg"
+    },
+    {
+      "title": "Living Room Lighting Installation",
+      "tag": "Before & After",
+      "subtitle": "Integrated modern energy-saving LED spotlights and recessed wiring channels.",
+      "image": "images/img_5.jpg"
+    }
+  ],
+  "testimonials": [
+    {
+      "author": "Carmel Borg",
+      "role": "Homeowner in Manikata",
+      "quote": "They arrived within 45 minutes of my call to fix a major leak under the kitchen sink. Professional, clean, and reasonably priced for Malta."
+    },
+    {
+      "author": "Maria Vella",
+      "role": "Property Manager",
+      "quote": "We use Plumber & Electrician Malta for all our rental properties in Manikata. Their dual expertise saves us from hiring multiple contractors."
+    },
+    {
+      "author": "Joseph Zammit",
+      "role": "Local Resident",
+      "quote": "Fantastic service when upgrading our electrical panel. The electrician explained everything clearly and ensured all safety checks passed."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do you provide emergency callouts in Manikata?",
+      "a": "Yes, we offer rapid emergency response services for urgent plumbing leaks and electrical power failures across Manikata and surrounding areas."
+    },
+    {
+      "q": "Are your plumbers and electricians fully licensed?",
+      "a": "All our technicians hold official Maltese licenses and certifications for both plumbing installations and electrical works, ensuring total peace of mind."
+    },
+    {
+      "q": "How do I book an appointment or request a quote?",
+      "a": "You can call us directly at +356 7709 9133 or send an email to Plumbersmalta@gmail.com. We provide transparent estimates before starting any work."
+    }
+  ],
+  "translations_alt": {
+    "tagline": "Servizzi ta' Plamber u Elettriku fdati f'Manikata",
+    "hero_headline": "Servizzi Esperti ta' Plamber u Elettriku f'Manikata, Malta",
+    "hero_subtext": "Rispons velo\u010bi g\u0127all-b\u017connijiet kollha plumbing u elettri\u010bi f'Manikata. Professjonisti li jag\u0127tu tiswijiet u installazzjonijiet affidabbli.",
+    "about_headline": "G\u0127aliex il-Klijenti f'Manikata Jafdaw lil Plumber & Electrician Malta",
+    "about_text": "A\u0127na ilna nservu l-komunit\u00e0 ta' Manikata g\u0127al aktar minn 12-il sena b'soluzzjonijiet affidabbli. It-tekni\u010bi tag\u0127na jifhmu r-rekwi\u017citi tal-bini Malti. A\u0127na noffru servizz fil-pront bi prezzijiet trasparenti.",
+    "offerings_title": "Servizzi Ewlenin ta' Emer\u0121enza u Installazzjoni",
+    "showcase_title": "Transformazzjonijiet Qabel u Wara",
+    "cta_book": "Ibbukkja Konsultazzjoni",
+    "nav_services": "Servizzi",
+    "nav_tool": "G\u0127odda",
+    "nav_work": "Xog\u0127ol",
+    "nav_reviews": "Revi\u017cjonijiet",
+    "nav_contact": "Kuntatt"
+  },
+  "business_name": "Plumber & Electrician Malta",
+  "category": "Plumber",
+  "city": "Manikata",
+  "country": "Malta",
+  "phone": "+356 7709 9133",
+  "email": "Plumbersmalta@gmail.com",
+  "address": "Manikata, Malta",
+  "currency": "EUR",
+  "currency_symbol": "\u20ac",
+  "hero_image": "images/img_0.jpg",
+  "about_image": "images/img_1.jpg",
+  "promo_video": "",
+  "offerings_title": "Core Emergency & Installation Services",
+  "showcase_title": "Before & After Transformations",
+  "lang_alt": {
+    "enabled": true,
+    "code": "MT",
+    "name": "Malti",
+    "rtl": false
+  }
+}

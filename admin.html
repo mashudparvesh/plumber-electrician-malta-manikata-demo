@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Plumber & Electrician Malta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen" style="font-family: Inter, sans-serif;">
+  <div id="admin-login" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-xl p-8 max-w-md w-full space-y-5 border border-slate-200">
+      <h1 class="text-2xl font-bold">Owner Admin Dashboard</h1>
+      <p class="text-sm text-slate-500">Full CMS: Add, edit, or remove packages, photos, reviews, FAQs, and manage leads.<br><span class="font-semibold text-amber-700">Demo Password: demo1234</span></p>
+      <input id="admin-pass" type="password" placeholder="Enter password (demo1234)" class="w-full px-4 py-3 rounded-xl border border-slate-300" />
+      <button id="login-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl">Sign In</button>
+      <p id="login-err" class="hidden text-xs text-red-600 font-medium">Incorrect password. Try: demo1234</p>
+      <a href="index.html" class="block text-center text-sm text-slate-500 hover:underline">&larr; Back to Website</a>
+    </div>
+  </div>
+
+  <div id="admin-panel" class="hidden max-w-6xl mx-auto p-4 sm:p-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+      <div><h1 class="text-xl font-bold">Website CMS &amp; Lead Manager</h1><p class="text-xs text-slate-500">Add, edit, or remove any item—changes update your live site immediately.</p></div>
+      <div class="flex gap-3">
+        <a href="index.html" class="bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold px-4 py-2 rounded-xl">View Live Site &rarr;</a>
+        <button id="reset-cfg-btn" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold px-4 py-2 rounded-xl">Reset Defaults</button>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+      <h2 class="font-bold text-lg border-b pb-2">1. Brand Info, Hero &amp; About Photos</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="text-xs font-semibold text-slate-600">Business Name</label><input id="ed-name" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Tagline</label><input id="ed-tagline" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Phone</label><input id="ed-phone" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Address</label><input id="ed-address" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">Hero Headline</label><input id="ed-hero-h" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">Hero Subtext</label><textarea id="ed-hero-p" rows="2" class="w-full mt-1 px-3 py-2 border rounded-lg"></textarea></div>
+        <div><label class="text-xs font-semibold text-slate-600">Hero Photo URL or Upload</label><input id="ed-hero-img" class="w-full mt-1 px-3 py-2 border rounded-lg text-xs" /><input type="file" accept="image/*" data-upload-target="ed-hero-img" class="mt-1 text-xs" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">About Photo URL or Upload</label><input id="ed-about-img" class="w-full mt-1 px-3 py-2 border rounded-lg text-xs" /><input type="file" accept="image/*" data-upload-target="ed-about-img" class="mt-1 text-xs" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">About Headline</label><input id="ed-about-h" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">About Description</label><textarea id="ed-about-p" rows="2" class="w-full mt-1 px-3 py-2 border rounded-lg"></textarea></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">2. Core Emergency & Installation Services (Add / Edit / Remove)</h2>
+          <button id="add-off-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add Package</button>
+        </div>
+        <div id="ed-offerings-list" class="space-y-3"></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">3. Before & After Transformations (Add / Edit / Remove)</h2>
+          <button id="add-show-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add Item</button>
+        </div>
+        <div id="ed-showcase-list" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">4. FAQs (Add / Edit / Remove)</h2>
+          <button id="add-faq-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add FAQ</button>
+        </div>
+        <div id="ed-faq-list" class="space-y-2"></div>
+      </div>
+
+      <div class="pt-2">
+        <button id="save-cfg-btn" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl">Save All Changes</button>
+        <span id="save-toast" class="hidden ml-3 text-sm text-emerald-600 font-semibold">Saved!</span>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between"><h2 class="font-bold text-lg">5. Incoming Leads &amp; Inquiries</h2><button id="clear-leads-btn" class="text-xs text-red-600 hover:underline font-semibold">Clear All</button></div>
+      <div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="p-3">Date</th><th class="p-3">Type</th><th class="p-3">Name</th><th class="p-3">Contact</th><th class="p-3">Details</th><th class="p-3">Action</th></tr></thead><tbody id="leads-tbody" class="divide-y"></tbody></table></div>
+    </div>
+  </div>
+  <script id="default-config" type="application/json">{"tagline": "Trusted Plumbing and Electrical Services in Manikata", "hero_headline": "Expert Plumber and Electrician Services in Manikata, Malta", "hero_subtext": "Fast response times for all residential and commercial plumbing and electrical needs across Manikata. Fully licensed professionals delivering reliable repairs, maintenance, and installations.", "about_headline": "Why Manikata Clients Trust Plumber & Electrician Malta", "about_text": "We have proudly served the Manikata community for over 12 years with dependable plumbing and electrical solutions. Our locally based technicians understand the unique structural requirements of Maltese properties. Count on us for prompt service, transparent pricing, and exceptional workmanship on every job.", "stats": [{"value": "12+", "label": "Years in Manikata"}, {"value": "480+", "label": "Clients Served"}, {"value": "4.5\u2605", "label": "Client Rating"}], "offerings": [{"title": "Emergency Pipe Leak Repair", "category": "Plumbing", "price": "\u20ac90", "description": "Rapid response to locate and fix burst or leaking pipes in your home. We prevent water damage with durable, long-lasting replacement solutions."}, {"title": "Electrical Panel Upgrade", "category": "Electrical", "price": "\u20ac250", "description": "Modernize your fuse box and circuit breakers to handle higher loads safely. All work complies strictly with Maltese electrical safety standards."}, {"title": "Water Heater Installation", "category": "Plumbing", "price": "\u20ac140", "description": "Professional installation and servicing of electric and solar water heaters. Ensure an uninterrupted hot water supply for your entire household."}, {"title": "Complete Rewiring Consultation", "category": "Electrical", "price": "Custom / Consultation", "description": "Comprehensive property inspection and full rewiring plan for older or renovated homes. We ensure optimal safety and energy efficiency throughout."}], "showcase": [{"title": "Bathroom Pipe Overhaul", "tag": "Before & After", "subtitle": "Complete replacement of corroded galvanized pipes with modern PPR plumbing.", "image": "images/img_2.jpg"}, {"title": "Main Distribution Board Refurbishment", "tag": "Before & After", "subtitle": "Upgraded chaotic wiring to a clean, labeled, and safe breaker system.", "image": "images/img_3.jpg"}, {"title": "Kitchen Sink Drainage Fix", "tag": "Before & After", "subtitle": "Resolved severe recurring blockages with a redesigned drainage layout.", "image": "images/img_4.jpg"}, {"title": "Living Room Lighting Installation", "tag": "Before & After", "subtitle": "Integrated modern energy-saving LED spotlights and recessed wiring channels.", "image": "images/img_5.jpg"}], "testimonials": [{"author": "Carmel Borg", "role": "Homeowner in Manikata", "quote": "They arrived within 45 minutes of my call to fix a major leak under the kitchen sink. Professional, clean, and reasonably priced for Malta."}, {"author": "Maria Vella", "role": "Property Manager", "quote": "We use Plumber & Electrician Malta for all our rental properties in Manikata. Their dual expertise saves us from hiring multiple contractors."}, {"author": "Joseph Zammit", "role": "Local Resident", "quote": "Fantastic service when upgrading our electrical panel. The electrician explained everything clearly and ensured all safety checks passed."}], "faqs": [{"q": "Do you provide emergency callouts in Manikata?", "a": "Yes, we offer rapid emergency response services for urgent plumbing leaks and electrical power failures across Manikata and surrounding areas."}, {"q": "Are your plumbers and electricians fully licensed?", "a": "All our technicians hold official Maltese licenses and certifications for both plumbing installations and electrical works, ensuring total peace of mind."}, {"q": "How do I book an appointment or request a quote?", "a": "You can call us directly at +356 7709 9133 or send an email to Plumbersmalta@gmail.com. We provide transparent estimates before starting any work."}], "translations_alt": {"tagline": "Servizzi ta' Plamber u Elettriku fdati f'Manikata", "hero_headline": "Servizzi Esperti ta' Plamber u Elettriku f'Manikata, Malta", "hero_subtext": "Rispons velo\u010bi g\u0127all-b\u017connijiet kollha plumbing u elettri\u010bi f'Manikata. Professjonisti li jag\u0127tu tiswijiet u installazzjonijiet affidabbli.", "about_headline": "G\u0127aliex il-Klijenti f'Manikata Jafdaw lil Plumber & Electrician Malta", "about_text": "A\u0127na ilna nservu l-komunit\u00e0 ta' Manikata g\u0127al aktar minn 12-il sena b'soluzzjonijiet affidabbli. It-tekni\u010bi tag\u0127na jifhmu r-rekwi\u017citi tal-bini Malti. A\u0127na noffru servizz fil-pront bi prezzijiet trasparenti.", "offerings_title": "Servizzi Ewlenin ta' Emer\u0121enza u Installazzjoni", "showcase_title": "Transformazzjonijiet Qabel u Wara", "cta_book": "Ibbukkja Konsultazzjoni", "nav_services": "Servizzi", "nav_tool": "G\u0127odda", "nav_work": "Xog\u0127ol", "nav_reviews": "Revi\u017cjonijiet", "nav_contact": "Kuntatt"}, "business_name": "Plumber & Electrician Malta", "category": "Plumber", "city": "Manikata", "country": "Malta", "phone": "+356 7709 9133", "email": "Plumbersmalta@gmail.com", "address": "Manikata, Malta", "currency": "EUR", "currency_symbol": "\u20ac", "hero_image": "images/img_0.jpg", "about_image": "images/img_1.jpg", "promo_video": "", "offerings_title": "Core Emergency & Installation Services", "showcase_title": "Before & After Transformations", "lang_alt": {"enabled": true, "code": "MT", "name": "Malti", "rtl": false}}</script>
+  <script src="app.js"></script>
+</body>
+</html>

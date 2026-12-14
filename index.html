@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-field="business_name">Plumber & Electrician Malta</title>
+    <meta name="description" content="Expert Plumber and Electrician Services in Manikata, Malta. Fast response times for plumbing leaks and electrical surges in local limestone properties.">
+    
+    <!-- CRITICAL ARCHITECTURAL CSS FIXES -->
+    <style>
+        html, body { 
+            overflow-x: hidden; 
+            max-width: 100%; 
+            background-color: #140c1c;
+            color: #e9d5ff;
+            font-family: 'DM Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Syne', sans-serif;
+        }
+    </style>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        regalBg: '#140c1c',
+                        regalSurface: '#1e1329',
+                        regalSoftText: '#e9d5ff',
+                        regalChampagne: '#d97706',
+                        regalHover: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="bg-[#140c1c] text-[#e9d5ff] antialiased selection:bg-[#d97706] selection:text-white">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#140c1c]/90 backdrop-blur-md border-b border-[#1e1329] transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Mark -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-none bg-[#1e1329] border border-[#d97706]/40 flex items-center justify-center text-[#d97706] group-hover:border-[#d97706] transition-colors">
+                    <i class="fa-solid fa-bolt-lightning text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-['Syne'] font-bold text-lg tracking-tight text-white uppercase" data-field="business_name">Manikata Regal</span>
+                    <span class="text-xs text-[#d97706] tracking-widest uppercase font-mono">Plumbing & Power</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav (Strictly 4-5 short links, whitespace-nowrap) -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#services" class="whitespace-nowrap text-sm font-medium hover:text-[#d97706] transition-colors" data-i18n="nav_services">Services</a>
+                <a href="#tool" class="whitespace-nowrap text-sm font-medium hover:text-[#d97706] transition-colors" data-i18n="nav_tool">Tool</a>
+                <a href="#work" class="whitespace-nowrap text-sm font-medium hover:text-[#d97706] transition-colors" data-i18n="nav_work">Work</a>
+                <a href="#reviews" class="whitespace-nowrap text-sm font-medium hover:text-[#d97706] transition-colors" data-i18n="nav_reviews">Reviews</a>
+                <a href="#booking" class="whitespace-nowrap text-sm font-medium hover:text-[#d97706] transition-colors" data-i18n="nav_contact">Contact</a>
+                <a href="admin.html" class="whitespace-nowrap text-xs font-mono text-[#d97706] hover:text-white transition-colors border border-[#d97706]/30 px-3 py-1">Owner Admin Panel</a>
+            </nav>
+
+            <!-- Right Actions: Language Toggle & Menu Trigger -->
+            <div class="flex items-center gap-4">
+                <button id="lang-toggle" class="px-3 py-1.5 rounded-none bg-[#1e1329] border border-[#d97706]/30 text-xs font-mono font-bold text-[#d97706] hover:border-[#d97706] transition-colors">
+                    EN / MT
+                </button>
+                <button id="drawer-open" class="w-10 h-10 rounded-none bg-[#1e1329] border border-[#d97706]/40 flex items-center justify-center text-[#d97706] hover:bg-[#d97706] hover:text-white transition-all">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- FULLSCREEN SLIDE-OUT DRAWER MENU -->
+    <div id="drawer-menu" class="fixed inset-0 z-50 bg-[#140c1c] transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8 md:p-16">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-none bg-[#1e1329] border border-[#d97706] flex items-center justify-center text-[#d97706]">
+                    <i class="fa-solid fa-bolt-lightning text-lg"></i>
+                </div>
+                <span class="font-['Syne'] font-bold text-xl text-white">Manikata Regal</span>
+            </div>
+            <button id="drawer-close" class="w-12 h-12 rounded-none bg-[#1e1329] border border-[#d97706]/40 flex items-center justify-center text-[#d97706] hover:bg-[#d97706] hover:text-white transition-all text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="flex flex-col gap-6 text-center my-auto">
+            <a href="#services" class="drawer-link font-['Syne'] text-3xl md:text-4xl font-bold hover:text-[#d97706] transition-colors" data-i18n="nav_services">Services</a>
+            <a href="#tool" class="drawer-link font-['Syne'] text-3xl md:text-4xl font-bold hover:text-[#d97706] transition-colors" data-i18n="nav_tool">Tool</a>
+            <a href="#work" class="drawer-link font-['Syne'] text-3xl md:text-4xl font-bold hover:text-[#d97706] transition-colors" data-i18n="nav_work">Work</a>
+            <a href="#reviews" class="drawer-link font-['Syne'] text-3xl md:text-4xl font-bold hover:text-[#d97706] transition-colors" data-i18n="nav_reviews">Reviews</a>
+            <a href="#booking" class="drawer-link font-['Syne'] text-3xl md:text-4xl font-bold hover:text-[#d97706] transition-colors" data-i18n="nav_contact">Contact</a>
+            <a href="admin.html" class="drawer-link font-mono text-sm text-[#d97706] hover:text-white transition-colors">Owner Admin Panel</a>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-between items-center border-t border-[#1e1329] pt-6 text-sm text-[#e9d5ff]/60 gap-4">
+            <p data-field="address">Manikata, Malta</p>
+            <p data-field="phone">+356 7709 9133</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="overflow-x-hidden">
+
+        <!-- HERO SECTION: Asymmetric 55/45 split -->
+        <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 bg-[#140c1c] border-b border-[#1e1329]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Left 55% (~7 cols) -->
+                    <div class="lg:col-span-7 flex flex-col items-start gap-6" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#1e1329] border border-[#d97706]/40 text-[#d97706] text-xs font-mono uppercase tracking-widest">
+                            <i class="fa-solid fa-location-dot"></i> <span data-field="tagline">Trusted Plumbing and Electrical Services in Manikata</span>
+                        </div>
+                        
+                        <h1 class="font-['Syne'] text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight" data-field="hero_headline">
+                            Expert Plumber and Electrician Services in Manikata, Malta
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-[#e9d5ff]/80 max-w-2xl leading-relaxed" data-field="hero_subtext">
+                            Fast response times for all residential and commercial plumbing and electrical needs across Manikata. Fully licensed professionals delivering reliable repairs, maintenance, and installations.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto pt-4">
+                            <a href="#booking" class="px-8 py-4 rounded-none bg-[#d97706] hover:bg-[#f59e0b] text-[#140c1c] font-bold font-['Syne'] uppercase tracking-wider text-center transition-all shadow-lg shadow-[#d97706]/20 border border-[#f59e0b]" data-i18n="cta_book">
+                                Book Consultation
+                            </a>
+                            <a href="#tool" class="px-8 py-4 rounded-none bg-[#1e1329] hover:bg-[#1e1329]/80 text-white font-bold font-['Syne'] uppercase tracking-wider text-center transition-all border border-[#d97706]/40 hover:border-[#d97706]">
+                                Try Estimator Tool
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right 45% (~5 cols): Framed photo + Floating rating badge -->
+                    <div class="lg:col-span-5 relative" data-aos="fade-left" data-aos-duration="1000">
+                        <div class="aspect-[16/9] lg:aspect-[4/5] w-full rounded-none overflow-hidden border border-[#1e1329] shadow-2xl relative group">
+                            <img id="hero-img" src="images/img_0.jpg" alt="Manikata Plumber & Electrician" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#140c1c] via-transparent to-transparent opacity-60"></div>
+                        </div>
+
+                        <!-- Floating Rating Badge -->
+                        <div class="absolute -bottom-6 -left-6 sm:bottom-6 sm:-left-8 bg-[#1e1329] border border-[#d97706]/50 p-4 shadow-2xl backdrop-blur-md flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-none bg-[#140c1c] border border-[#d97706] flex items-center justify-center text-[#d97706] text-xl font-bold">
+                                4.9
+                            </div>
+                            <div>
+                                <div class="flex text-[#d97706] text-xs gap-1 mb-1">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-xs font-mono text-white tracking-wide uppercase">Manikata Verified Rating</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS ROW (High contrast text rule: text-inherit inside dark background) -->
+        <section class="bg-[#1e1329] border-b border-[#140c1c] py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="stats-row" class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center text-inherit">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOM WOW WIDGET SECTION -->
+        <section id="tool" class="py-24 bg-[#140c1c] border-b border-[#1e1329]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="text-xs font-mono text-[#d97706] uppercase tracking-widest block mb-2">Interactive Risk Calculator</span>
+                    <h2 class="font-['Syne'] text-3xl sm:text-4xl font-bold text-white mb-4">Manikata Limestone Wall Pipe-Leak & Electrical Surge Risk Estimator</h2>
+                    <p class="text-[#e9d5ff]/80 text-sm sm:text-base">Tailored for Northwest Malta limestone properties. Calculate water loss, structural risk, emergency fees, and live availability instantly.</p>
+                </div>
+
+                <div class="bg-[#1e1329] border border-[#d97706]/30 p-6 sm:p-10 shadow-2xl rounded-none" data-aos="fade-up" data-aos-delay="200">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        
+                        <!-- Inputs Column (7 cols) -->
+                        <div class="lg:col-span-7 flex flex-col gap-6">
+                            
+                            <!-- Property Type -->
+                            <div>
+                                <label class="block text-xs font-mono uppercase text-[#d97706] mb-2">1. Select Property Type</label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <button type="button" class="calc-btn-prop p-4 rounded-none border border-[#d97706] bg-[#140c1c] text-white font-['Syne'] font-bold text-sm text-left transition-all active-prop" data-prop="townhouse">
+                                        Traditional Townhouse
+                                    </button>
+                                    <button type="button" class="calc-btn-prop p-4 rounded-none border border-[#1e1329] bg-[#140c1c]/50 text-[#e9d5ff]/70 font-['Syne'] font-bold text-sm text-left transition-all" data-prop="villa">
+                                        Modern Villa
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Wall Construction -->
+                            <div>
+                                <label class="block text-xs font-mono uppercase text-[#d97706] mb-2">2. Wall Construction Material</label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <button type="button" class="calc-btn-wall p-4 rounded-none border border-[#d97706] bg-[#140c1c] text-white font-['Syne'] font-bold text-sm text-left transition-all active-wall" data-wall="globigerina">
+                                        Globigerina Limestone
+                                    </button>
+                                    <button type="button" class="calc-btn-wall p-4 rounded-none border border-[#1e1329] bg-[#140c1c]/50 text-[#e9d5ff]/70 font-['Syne'] font-bold text-sm text-left transition-all" data-wall="concrete">
+                                        Concrete Block
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Primary Issue -->
+                            <div>
+                                <label class="block text-xs font-mono uppercase text-[#d97706] mb-2">3. Primary Emergency Issue</label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <button type="button" class="calc-btn-issue p-4 rounded-none border border-[#d97706] bg-[#140c1c] text-white font-['Syne'] font-bold text-sm text-left transition-all active-issue" data-issue="leak">
+                                        Hidden Pipe Leak / Rising Damp
+                                    </button>
+                                    <button type="button" class="calc-btn-issue p-4 rounded-none border border-[#1e1329] bg-[#140c1c]/50 text-[#e9d5ff]/70 font-['Syne'] font-bold text-sm text-left transition-all" data-issue="surge">
+                                        Electrical Tripping / Surge Risk
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Outputs Column (5 cols) -->
+                        <div class="lg:col-span-5 bg-[#140c1c] border border-[#d97706]/40 p-6 sm:p-8 flex flex-col justify-between">
+                            <div class="flex flex-col gap-6">
+                                <div class="border-b border-[#1e1329] pb-4">
+                                    <span class="text-xs font-mono text-[#d97706] uppercase">Estimated Loss / Risk</span>
+                                    <div id="calc-output-primary" class="font-['Syne'] text-3xl font-extrabold text-white mt-1">120 L/hr</div>
+                                    <p id="calc-output-sub" class="text-xs text-[#e9d5ff]/60 mt-1">Estimated water loss in porous limestone walls.</p>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4 border-b border-[#1e1329] pb-4">
+                                    <div>
+                                        <span class="text-xs font-mono text-[#e9d5ff]/60 uppercase">Structural Risk</span>
+                                        <div id="calc-risk-eur" class="font-['Syne'] text-xl font-bold text-[#d97706] mt-1">€1,450</div>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-mono text-[#e9d5ff]/60 uppercase">Emergency Fee</span>
+                                        <div id="calc-fee" class="font-['Syne'] text-xl font-bold text-white mt-1">€90</div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <span class="text-xs font-mono text-[#d97706] uppercase">Live Manikata Availability</span>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                                        <span id="calc-availability" class="font-['Syne'] text-sm font-bold text-white">Technician Dispatched in ~35 mins</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-8">
+                                <button type="button" id="calc-book-btn" class="w-full py-4 rounded-none bg-[#d97706] hover:bg-[#f59e0b] text-[#140c1c] font-bold font-['Syne'] uppercase tracking-wider text-center transition-all shadow-lg flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i> Book With Estimate
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE EMERGENCY & INSTALLATION SERVICES -->
+        <section id="services" class="py-24 bg-[#140c1c] border-b border-[#1e1329]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6" data-aos="fade-up">
+                    <div>
+                        <span class="text-xs font-mono text-[#d97706] uppercase tracking-widest block mb-2" data-i18n="services_subtitle">Professional Solutions</span>
+                        <h2 class="font-['Syne'] text-3xl sm:text-4xl font-bold text-white" data-field="offerings_title">Core Emergency & Installation Services</h2>
+                    </div>
+                    <!-- Category Filters -->
+                    <div id="offering-filters" class="flex flex-wrap gap-2">
+                        <button class="px-4 py-2 rounded-none border border-[#d97706] bg-[#d97706] text-[#140c1c] font-mono text-xs uppercase filter-btn active" data-filter="all">All</button>
+                        <button class="px-4 py-2 rounded-none border border-[#1e1329] bg-[#1e1329] text-[#e9d5ff] font-mono text-xs uppercase filter-btn hover:border-[#d97706]" data-filter="Plumbing">Plumbing</button>
+                        <button class="px-4 py-2 rounded-none border border-[#1e1329] bg-[#1e1329] text-[#e9d5ff] font-mono text-xs uppercase filter-btn hover:border-[#d97706]" data-filter="Electrical">Electrical</button>
+                    </div>
+                </div>
+
+                <!-- Offerings Grid -->
+                <div id="offerings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- BEFORE & AFTER TRANSFORMATIONS -->
+        <section id="work" class="py-24 bg-[#1e1329] border-b border-[#140c1c]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="text-xs font-mono text-[#d97706] uppercase tracking-widest block mb-2">Proven Track Record</span>
+                    <h2 class="font-['Syne'] text-3xl sm:text-4xl font-bold text-white mb-4" data-field="showcase_title">Before & After Transformations</h2>
+                    <p class="text-[#e9d5ff]/80 text-sm sm:text-base">Witness our precision plumbing overhauls and electrical panel refurbishments across Manikata.</p>
+                </div>
+
+                <!-- Showcase Grid -->
+                <div id="showcase-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICE AREA & MALTA COVERAGE MAP -->
+        <section class="py-24 bg-[#140c1c] border-b border-[#1e1329]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 flex flex-col gap-6" data-aos="fade-right">
+                        <span class="text-xs font-mono text-[#d97706] uppercase tracking-widest">Local Expertise</span>
+                        <h2 class="font-['Syne'] text-3xl sm:text-4xl font-bold text-white" data-field="about_headline">Why Manikata Clients Trust Plumber & Electrician Malta</h2>
+                        <p class="text-[#e9d5ff]/80 leading-relaxed" data-field="about_text">
+                            We have proudly served the Manikata community for over 12 years with dependable plumbing and electrical solutions. Our locally based technicians understand the unique structural requirements of Maltese properties. Count on us for prompt service, transparent pricing, and exceptional workmanship on every job.
+                        </p>
+                        <div class="flex flex-col gap-3 font-mono text-xs text-[#d97706]">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check"></i> Rapid 45-Minute Emergency Response in Manikata</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check"></i> Specialized in Globigerina Limestone Wall Channelling</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check"></i> Fully Licensed Maltese Plumbers & Electricians</div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 h-[450px] border border-[#d97706]/40 rounded-none overflow-hidden relative" data-aos="fade-left">
+                        <img id="about-img" src="images/img_1.jpg" alt="Manikata Malta Plumbing and Electrical Team" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENT TESTIMONIALS -->
+        <section id="reviews" class="py-24 bg-[#1e1329] border-b border-[#140c1c]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="text-xs font-mono text-[#d97706] uppercase tracking-widest block mb-2">Client Reviews</span>
+                    <h2 class="font-['Syne'] text-3xl sm:text-4xl font-bold text-white mb-4">Trusted by Manikata Residents</h2>
+                    <p class="text-[#e9d5ff]/80 text-sm sm:text-base">Read genuine feedback from homeowners and property managers across Malta.</p>
+                </div>
+
+                <!-- Testimonials Grid -->
+                <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ & CONTACT (#booking) -->
+        <section id="booking" class="py-24 bg-[#140c1c]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- FAQ Header & List -->
+                <div class="max-w-3xl mx-auto mb-24" data-aos="fade-up">
+                    <div class="text-center mb-12">
+                        <span class="text-xs font-mono text-[#d97706] uppercase tracking-widest block mb-2">Got Questions?</span>
+                        <h2 class="font-['Syne'] text-3xl sm:text-4xl font-bold text-white">Frequently Asked Questions</h2>
+                    </div>
+                    <div id="faq-list" class="flex flex-col gap-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Contact & Lead Form -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-[#1e1329] border border-[#d97706]/30 p-8 sm:p-12 rounded-none shadow-2xl" data-aos="fade-up">
+                    <div class="lg:col-span-5 flex flex-col justify-between gap-8">
+                        <div>
+                            <span class="text-xs font-mono text-[#d97706] uppercase tracking-widest block mb-2">Get In Touch</span>
+                            <h2 class="font-['Syne'] text-3xl font-bold text-white mb-4">Book Your Emergency Dispatch or Estimate</h2>
+                            <p class="text-[#e9d5ff]/80 text-sm leading-relaxed">Fill out the form or contact us directly. We guarantee transparent pricing and prompt arrival in Manikata.</p>
+                        </div>
+                        <div class="flex flex-col gap-4 font-mono text-sm">
+                            <div class="flex items-center gap-3 text-white"><i class="fa-solid fa-phone text-[#d97706]"></i> <span data-field="phone">+356 7709 9133</span></div>
+                            <div class="flex items-center gap-3 text-white"><i class="fa-solid fa-envelope text-[#d97706]"></i> <span data-field="email">Plumbersmalta@gmail.com</span></div>
+                            <div class="flex items-center gap-3 text-white"><i class="fa-solid fa-location-dot text-[#d97706]"></i> <span data-field="address">Manikata, Malta</span></div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="lead-form" class="flex flex-col gap-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-mono uppercase text-[#d97706] mb-2">Your Name</label>
+                                    <input type="text" id="lead-name" required class="w-full bg-[#140c1c] border border-[#d97706]/40 p-4 rounded-none text-white focus:outline-none focus:border-[#d97706] transition-colors" placeholder="Carmel Borg">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono uppercase text-[#d97706] mb-2">Phone Number</label>
+                                    <input type="tel" id="lead-phone" required class="w-full bg-[#140c1c] border border-[#d97706]/40 p-4 rounded-none text-white focus:outline-none focus:border-[#d97706] transition-colors" placeholder="+356 7700 0000">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono uppercase text-[#d97706] mb-2">Service Required / Message</label>
+                                <textarea id="lead-msg" rows="4" required class="w-full bg-[#140c1c] border border-[#d97706]/40 p-4 rounded-none text-white focus:outline-none focus:border-[#d97706] transition-colors" placeholder="Describe your plumbing or electrical issue..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 rounded-none bg-[#d97706] hover:bg-[#f59e0b] text-[#140c1c] font-bold font-['Syne'] uppercase tracking-wider text-center transition-all shadow-lg">
+                                Send Booking Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#140c1c] border-t border-[#1e1329] py-12 text-center text-sm text-[#e9d5ff]/60 font-mono">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; <span id="current-year"></span> <span data-field="business_name">Plumber & Electrician Malta</span>. All rights reserved.</p>
+            <div class="flex items-center gap-6">
+                <a href="admin.html" class="hover:text-[#d97706] transition-colors">Admin Panel</a>
+                <a href="#booking" class="hover:text-[#d97706] transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CONFIGURATION SCRIPT -->
+    <script id="default-config" type="application/json">{"tagline": "Trusted Plumbing and Electrical Services in Manikata", "hero_headline": "Expert Plumber and Electrician Services in Manikata, Malta", "hero_subtext": "Fast response times for all residential and commercial plumbing and electrical needs across Manikata. Fully licensed professionals delivering reliable repairs, maintenance, and installations.", "about_headline": "Why Manikata Clients Trust Plumber & Electrician Malta", "about_text": "We have proudly served the Manikata community for over 12 years with dependable plumbing and electrical solutions. Our locally based technicians understand the unique structural requirements of Maltese properties. Count on us for prompt service, transparent pricing, and exceptional workmanship on every job.", "stats": [{"value": "12+", "label": "Years in Manikata"}, {"value": "480+", "label": "Clients Served"}, {"value": "4.5★", "label": "Client Rating"}], "offerings": [{"title": "Emergency Pipe Leak Repair", "category": "Plumbing", "price": "€90", "description": "Rapid response to locate and fix burst or leaking pipes in your home. We prevent water damage with durable, long-lasting replacement solutions."}, {"title": "Electrical Panel Upgrade", "category": "Electrical", "price": "€250", "description": "Modernize your fuse box and circuit breakers to handle higher loads safely. All work complies strictly with Maltese electrical safety standards."}, {"title": "Water Heater Installation", "category": "Plumbing", "price": "€140", "description": "Professional installation and servicing of electric and solar water heaters. Ensure an uninterrupted hot water supply for your entire household."}, {"title": "Complete Rewiring Consultation", "category": "Electrical", "price": "Custom / Consultation", "description": "Comprehensive property inspection and full rewiring plan for older or renovated homes. We ensure optimal safety and energy efficiency throughout."}], "showcase": [{"title": "Bathroom Pipe Overhaul", "tag": "Before & After", "subtitle": "Complete replacement of corroded galvanized pipes with modern PPR plumbing.", "image": "images/img_2.jpg"}, {"title": "Main Distribution Board Refurbishment", "tag": "Before & After", "subtitle": "Upgraded chaotic wiring to a clean, labeled, and safe breaker system.", "image": "images/img_3.jpg"}, {"title": "Kitchen Sink Drainage Fix", "tag": "Before & After", "subtitle": "Resolved severe recurring blockages with a redesigned drainage layout.", "image": "images/img_4.jpg"}, {"title": "Living Room Lighting Installation", "tag": "Before & After", "subtitle": "Integrated modern energy-saving LED spotlights and recessed wiring channels.", "image": "images/img_5.jpg"}], "testimonials": [{"author": "Carmel Borg", "role": "Homeowner in Manikata", "quote": "They arrived within 45 minutes of my call to fix a major leak under the kitchen sink. Professional, clean, and reasonably priced for Malta."}, {"author": "Maria Vella", "role": "Property Manager", "quote": "We use Plumber & Electrician Malta for all our rental properties in Manikata. Their dual expertise saves us from hiring multiple contractors."}, {"author": "Joseph Zammit", "role": "Local Resident", "quote": "Fantastic service when upgrading our electrical panel. The electrician explained everything clearly and ensured all safety checks passed."}], "faqs": [{"q": "Do you provide emergency callouts in Manikata?", "a": "Yes, we offer rapid emergency response services for urgent plumbing leaks and electrical power failures across Manikata and surrounding areas."}, {"q": "Are your plumbers and electricians fully licensed?", "a": "All our technicians hold official Maltese licenses and certifications for both plumbing installations and electrical works, ensuring total peace of mind."}, {"q": "How do I book an appointment or request a quote?", "a": "You can call us directly at +356 7709 9133 or send an email to Plumbersmalta@gmail.com. We provide transparent estimates before starting any work."}], "translations_alt": {"tagline": "Servizzi ta' Plamber u Elettriku fdati f'Manikata", "hero_headline": "Servizzi Esperti ta' Plamber u Elettriku f'Manikata, Malta", "hero_subtext": "Rispons veloċi għall-bżonnijiet kollha plumbing u elettriċi f'Manikata. Professjonisti li jagħtu tiswijiet u installazzjonijiet affidabbli.", "about_headline": "Għaliex il-Klijenti f'Manikata Jafdaw lil Plumber & Electrician Malta", "about_text": "Aħna ilna nservu l-komunità ta' Manikata għal aktar minn 12-il sena b'soluzzjonijiet affidabbli. It-tekniċi tagħna jifhmu r-rekwiżiti tal-bini Malti. Aħna noffru servizz fil-pront bi prezzijiet trasparenti.", "offerings_title": "Servizzi Ewlenin ta' Emerġenza u Installazzjoni", "showcase_title": "Transformazzjonijiet Qabel u Wara", "cta_book": "Ibbukkja Konsultazzjoni", "nav_services": "Servizzi", "nav_tool": "Għodda", "nav_work": "Xogħol", "nav_reviews": "Reviżjonijiet", "nav_contact": "Kuntatt"}, "business_name": "Plumber & Electrician Malta", "category": "Plumber", "city": "Manikata", "country": "Malta", "phone": "+356 7709 9133", "email": "Plumbersmalta@gmail.com", "address": "Manikata, Malta", "currency": "EUR", "currency_symbol": "€", "hero_image": "images/img_0.jpg", "about_image": "images/img_1.jpg", "promo_video": "", "offerings_title": "Core Emergency & Installation Services", "showcase_title": "Before & After Transformations", "lang_alt": {"enabled": true, "code": "MT", "name": "Malti", "rtl": false}}</script>
+
+    <!-- MAIN APP SCRIPT -->
+    <script src="app.js"></script>
+</body>
+</html>
